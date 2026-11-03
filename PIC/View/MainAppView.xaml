@@ -84,6 +84,13 @@
                     </Menu:Btn>
 
                     <!--// PIC //-->
+                    <Menu:Btn Style="{StaticResource Main_Menu_Button}" Command="{Binding InventariCommand}">
+                        <Grid>
+                            <TextBlock Text="INVENTARI" Style="{StaticResource Text_Main_Menu_Button_Style}" />
+                        </Grid>
+                    </Menu:Btn>
+                    
+                    <!--// PIC //-->
                     <Menu:Btn Style="{StaticResource Main_Menu_Button}" Command="{Binding PicCommand}">
                         <Grid>
                             <TextBlock Text="PIC" Style="{StaticResource Text_Main_Menu_Button_Style}" />

@@ -107,7 +107,7 @@
                                    VerticalAlignment="Bottom">
     
                             <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" 
-                                       NavigateUri="https://google.com">Manual d'usuari</Hyperlink>
+                                       NavigateUri="https://drive.google.com/file/d/1rKa4CGH2Hu_Hj0FHWliSUlU7CUVls2ma/view?usp=sharing">Manual d'usuari</Hyperlink>
                         </TextBlock>
                     </Grid>
 
@@ -153,7 +153,7 @@
                                    VerticalAlignment="Bottom">
     
                             <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" 
-                                       NavigateUri="https://google.com">Base de dades</Hyperlink>
+                                       NavigateUri="https://ellaboratori.cat/phpmyadmin/index.php">Base de dades</Hyperlink>
                         </TextBlock>
                     </Grid>
 
@@ -199,7 +199,7 @@
                                    VerticalAlignment="Bottom">
     
                             <Hyperlink RequestNavigate="Hyperlink_RequestNavigate" 
-                                       NavigateUri="https://google.com">API</Hyperlink>
+                                       NavigateUri="https://somee.com/doka/Identity/Account/Login?ReturnUrl=%2Fdoka%2FDOU%2FWebsites%2FWebsiteDetails%3Fmpid%3D5058928%26h1h2h3%3Dd11a33faf32d9dbaab14e7cfcf5dc42b">API</Hyperlink>
                         </TextBlock>
                     </Grid>
 

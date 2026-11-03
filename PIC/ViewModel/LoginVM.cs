@@ -59,7 +59,7 @@ namespace PIC.ViewModel
 
         // FER LOGIN
         public ICommand Login_Click => new RelayCommand(async _=> {
-            TextError = "";
+            TextError = "Comprovant...";
 
             // Si hi ha camps buits
             if (string.IsNullOrEmpty(Usuari) || string.IsNullOrEmpty(Contrasenya))
@@ -107,6 +107,8 @@ namespace PIC.ViewModel
                 TextError = "Contrasenya incorrecte.";
                 return;
             }
+
+            TextError = "Benvingut, " + Usuari + ".";
 
             _navigation.MainAppViewCommand.Execute(admin);
         });
