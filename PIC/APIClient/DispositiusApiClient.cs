@@ -59,7 +59,7 @@ namespace PIC.APIClient
         }
 
         // DISPOSITIU PER ID
-        public async Task<Dispositiu> GetDispositiuPerIdAsync(int Id)
+        public async Task<Dispositiu> GetDispositiuPerIdAsync(string Id)
         {
             Dispositiu dispositiu = new Dispositiu();
 
@@ -218,7 +218,7 @@ namespace PIC.APIClient
         }
 
         // AFEGIR DISPOSITIU
-        public async Task<NouDispositiu> PostDispositiuAsync(NouDispositiu nouDispositiu)
+        public async Task<Dispositiu> PostDispositiuAsync(Dispositiu nouDispositiu)
         {
             using (var client = new HttpClient())
             {
@@ -234,7 +234,7 @@ namespace PIC.APIClient
                     if (response.IsSuccessStatusCode)
                     {
                         // Retorn
-                        var dispositiuCreat = await response.Content.ReadAsAsync<NouDispositiu>(); 
+                        var dispositiuCreat = await response.Content.ReadAsAsync<Dispositiu>(); 
                         return dispositiuCreat;
                     }
                 }
@@ -280,7 +280,7 @@ namespace PIC.APIClient
         }
 
         // ESBORRAR CURS
-        public async Task<int> DeleteDispositiuAsync(int id)
+        public async Task<int> DeleteDispositiuAsync(string id)
         {
             using (var client = new HttpClient())
             {

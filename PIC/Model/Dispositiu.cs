@@ -10,10 +10,17 @@ namespace PIC.Model
 {
     internal class Dispositiu
     {
-        public long Id { get; set; }
+        public string Id { get; set; }
         public string Nom { get; set; }
         public long IdCategoria { get; set; }
         public string Categoria { get; set; }
+        public string Ubicacio { get; set; }
+        public string SistemaOperatiu { get; set; }
+        public string RAM { get; set; }
+        public string CPU { get; set; }
+        public string GPU { get; set; }
+        public string Credencials { get; set; }
+        public string Detalls { get; set; }
         public string Estat { get; set; }
 
         public string CategoriaFormatat => $"[{IdCategoria}] {Categoria}";

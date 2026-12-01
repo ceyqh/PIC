@@ -297,7 +297,7 @@ namespace PIC.ViewModel
 
                 // Si és un DISPOSITIU (esborrar)
                 case AccioAConfirmar.EsborrarDispositiu:
-                    await _dispositiusApiClient.DeleteDispositiuAsync((int)dispositiuSeleccionat.Id);
+                    await _dispositiusApiClient.DeleteDispositiuAsync(dispositiuSeleccionat.Id);
                     await _dispositiusVM.MostrarDispositiusAsync();
                     break;
 
@@ -342,7 +342,7 @@ namespace PIC.ViewModel
                     registreModificat.NomUsuari = $"{usuariConsultaEsborrar.Nom} {usuariConsultaEsborrar.Cognom}";
                     registreModificat.IdUsuari = (int)usuariConsultaEsborrar.Id;
                     registreModificat.NomDispositiu = dispositiuPrestatEsborrar.Nom;
-                    registreModificat.IdDispositiu = (int)dispositiuPrestatEsborrar.Id;
+                    registreModificat.IdDispositiu = dispositiuPrestatEsborrar.Id;
                     registreModificat.NomGrup = usuariConsultaEsborrar.Grup;
                     registreModificat.IdGrup = (int)usuariConsultaEsborrar.IdGrup;
                     registreModificat.DataAccio = DateTime.Now;
@@ -374,7 +374,7 @@ namespace PIC.ViewModel
                     registreFinalitzat.NomUsuari = $"{usuariConsultaFinalitzar.Nom} {usuariConsultaFinalitzar.Cognom}";
                     registreFinalitzat.IdUsuari = (int)usuariConsultaFinalitzar.Id;
                     registreFinalitzat.NomDispositiu = dispositiuConsultaFinalitzar.Nom;
-                    registreFinalitzat.IdDispositiu = (int)dispositiuConsultaFinalitzar.Id;
+                    registreFinalitzat.IdDispositiu = dispositiuConsultaFinalitzar.Id;
                     registreFinalitzat.NomGrup = usuariConsultaFinalitzar.Grup;
                     registreFinalitzat.IdGrup = (int)usuariConsultaFinalitzar.IdGrup;
                     registreFinalitzat.DataAccio = DateTime.Now;

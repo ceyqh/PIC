@@ -252,7 +252,7 @@ namespace PIC.ViewModel
                         registreFinalitzat.NomUsuari = $"{usuariConsultaFinalitzar.Nom} {usuariConsultaFinalitzar.Cognom}";
                         registreFinalitzat.IdUsuari = (int)usuariConsultaFinalitzar.Id;
                         registreFinalitzat.NomDispositiu = dispositiuConsulta.Nom;
-                        registreFinalitzat.IdDispositiu = (int)dispositiuConsulta.Id;
+                        registreFinalitzat.IdDispositiu = dispositiuConsulta.Id;
                         registreFinalitzat.NomGrup = usuariConsultaFinalitzar.Grup;
                         registreFinalitzat.IdGrup = (int)usuariConsultaFinalitzar.IdGrup;
                         registreFinalitzat.DataAccio = DateTime.Now;

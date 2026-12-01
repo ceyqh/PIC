@@ -14,7 +14,7 @@ namespace PIC.Model
         public string NomUsuari { get; set; }
         public int IdUsuari { get; set; }
         public string NomDispositiu { get; set; }
-        public int IdDispositiu { get; set; }
+        public string IdDispositiu { get; set; }
         public string NomGrup { get; set; }
         public int IdGrup { get; set; }
         public DateTime DataAccio { get; set; }

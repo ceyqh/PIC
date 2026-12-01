@@ -210,7 +210,7 @@ namespace PIC.ViewModel
 
                 while (i < prestecs.Count && !dispositiuTrobat)
                 {
-                    if (dispositiu.Id == prestecs[i].IdUsuari)
+                    if (int.Parse(dispositiu.Id) == prestecs[i].IdUsuari)
                     {
                         dispositiuTrobat = true;
                     }

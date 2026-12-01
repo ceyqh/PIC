@@ -11,7 +11,7 @@
           Background="#80000000">
 
         <!-- POPUP -->
-        <Grid Width="300"
+        <Grid Width="600"
               Background="{StaticResource Clar}"
               HorizontalAlignment="Center"
               VerticalAlignment="Center">
@@ -21,61 +21,197 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- TÍTOL -->
                 <Grid Background="{StaticResource Fosc}" 
-                  VerticalAlignment="Center">
+                      VerticalAlignment="Center">
 
                     <TextBlock Text="AFEGIR: DISPOSITIU" 
-                           Style="{StaticResource Fraktion_Light_Font}" 
-                           FontSize="12" 
-                           Margin="20, 10, 20, 10"/>
+                               Style="{StaticResource Fraktion_Light_Font}" 
+                               FontSize="12" 
+                               Margin="20, 10, 20, 10"/>
                 </Grid>
 
-                <!-- NOM -->
-                <StackPanel Grid.Row="1" 
-                            Margin="20, 10, 20, 0">
+                <!-- APARTATS -->                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
 
-                    <TextBlock Text="Nom: " 
-                           Style="{StaticResource Fraktion_Dark_Font}" 
-                           FontSize="12" 
-                           Margin="0,0,0,10"/>
+                    <!-- APARTAT DISPOSITIU -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- ID -->
+                        <StackPanel Grid.Row="0" 
+                                    Margin="20, 10, 20, 0">
 
-                    <TextBox Text="{Binding Nom}"  
-                         Margin="0,0,0,20"  
-                         Style="{StaticResource Main_TextBox}"/>
-                </StackPanel>
+                            <TextBlock Text="ID: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
 
-                <!-- GRUP -->
-                <StackPanel Grid.Row="3" 
-                            Margin="20, 0, 20, 0">
+                            <TextBox Text="{Binding Id}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+                
+                        <!-- NOM -->
+                        <StackPanel Grid.Row="1" 
+                                    Margin="20, 0, 20, 0">
 
-                    <TextBlock Text="Categoria: " 
-                               Style="{StaticResource Fraktion_Dark_Font}" 
-                               FontSize="12" 
-                               Margin="0,0,0,10"/>
+                            <TextBlock Text="Nom: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
 
-                    <ComboBox ItemsSource="{Binding Categories}"
-                              Style="{StaticResource Main_ComboBox}"
-                              SelectedValuePath="Id"
-                              SelectedValue="{Binding CategoriaId}">
+                            <TextBox Text="{Binding Nom}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
 
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Path=Nom}" 
-                                           FontSize="12" 
-                                           Style="{StaticResource Fraktion_Dark_Font}">
-                                </TextBlock>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </StackPanel>
+                        <!-- CATEGORIA -->
+                        <StackPanel Grid.Row="2" 
+                                    Margin="20, 0, 20, 20">
+
+                            <TextBlock Text="Categoria: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
+
+                            <ComboBox ItemsSource="{Binding Categories}"
+                                      Style="{StaticResource Main_ComboBox}"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding CategoriaId}">
+
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Path=Nom}" 
+                                                   FontSize="12" 
+                                                   Style="{StaticResource Fraktion_Dark_Font}">
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- UBICACIO -->
+                        <StackPanel Grid.Row="3" 
+                                    Margin="20, 0, 20, 0">
+
+                            <TextBlock Text="Ubicacio: " 
+                                        Style="{StaticResource Fraktion_Dark_Font}" 
+                                        FontSize="12" 
+                                        Margin="0,0,0,10"/>
+
+                            <TextBox Text="{Binding Ubicacio}"  
+                                        Margin="0,0,0,20"  
+                                        Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- APARTAT INFO -->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- SISTEMA OPERATIU -->
+                        <StackPanel Grid.Row="0" 
+                                    Margin="20, 10, 20, 0">
+
+                            <TextBlock Text="Sistema operatiu: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
+
+                            <TextBox Text="{Binding SistemaOperatiu}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+                
+                        <!-- RAM -->
+                        <StackPanel Grid.Row="1" 
+                                    Margin="20, 0, 20, 0">
+
+                            <TextBlock Text="RAM: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
+
+                            <TextBox Text="{Binding RAM}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+                        
+                        <!-- CPU -->
+                        <StackPanel Grid.Row="2" 
+                                    Margin="20, 0, 20, 0">
+
+                            <TextBlock Text="CPU: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
+
+                            <TextBox Text="{Binding CPU}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+
+                        <!-- GPU -->
+                        <StackPanel Grid.Row="3" 
+                                    Margin="20, 0, 20, 0">
+
+                            <TextBlock Text="GPU: " 
+                                       Style="{StaticResource Fraktion_Dark_Font}" 
+                                       FontSize="12" 
+                                       Margin="0,0,0,10"/>
+
+                            <TextBox Text="{Binding GPU}"  
+                                     Margin="0,0,0,20"  
+                                     Style="{StaticResource Main_TextBox}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- DETALLS -->
+                    <Grid Grid.Column="2"
+                          Margin="20,10,20,20">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="Detalls:"
+                                   Style="{StaticResource Fraktion_Dark_Font}"
+                                   FontSize="12"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBox Grid.Row="1"
+                                 Text="{Binding Detalls}"
+                                 Style="{StaticResource Main_TextArea}"
+                                 VerticalAlignment="Stretch"
+                                 HorizontalAlignment="Stretch"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </Grid>
+                </Grid>
 
                 <!-- BOTONS -->
-                <StackPanel Grid.Row="4"
+                <StackPanel Grid.Row="2"
                             Margin="20"
                             Height="25"
                             Orientation="Horizontal" 

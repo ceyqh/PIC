@@ -277,3 +277,4 @@ C:\Users\cescc\OneDrive\Escritorio\PIC\PIC\obj\Debug\View\MainAppView.baml
 C:\Users\cescc\OneDrive\Escritorio\PIC\PIC\obj\Debug\Styles\Colors.baml
 C:\Users\cescc\OneDrive\Escritorio\PIC\PIC\obj\Debug\View\RepararSistema.g.cs
 C:\Users\cescc\OneDrive\Escritorio\PIC\PIC\obj\Debug\View\RepararSistema.baml
+C:\Users\cescc\OneDrive\Escritorio\PIC\PIC\obj\Debug\PIC.exe.config

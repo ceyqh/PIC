@@ -25,7 +25,7 @@ namespace PIC.ViewModel
         private bool esPotEditar = true;
 
         // ID Dispositiu antic
-        int DispositiuAnticID;
+        string DispositiuAnticID;
 
         // ID Usuari antic
         int UsuariAnticID;
@@ -226,7 +226,7 @@ namespace PIC.ViewModel
 
             while (j < dispositius.Count && !existeixDispositiu)
             {
-                if (dispositius[j].Id == int.Parse(DispositiuID))
+                if (dispositius[j].Id == DispositiuID)
                 {
                     existeixDispositiu = true;
                 }
@@ -261,7 +261,7 @@ namespace PIC.ViewModel
             }
              
             Usuari usuariConsulta = await _usuarisApiClient.GetUsuariPerIdAsync(int.Parse(UsuariID));
-            Dispositiu dispositiuConsulta = await _dispositiusApiClient.GetDispositiuPerIdAsync(int.Parse(DispositiuID));
+            Dispositiu dispositiuConsulta = await _dispositiusApiClient.GetDispositiuPerIdAsync(DispositiuID);
 
             // Si falla la consulta a Usuaris 
             if (usuariConsulta == null)
@@ -285,7 +285,7 @@ namespace PIC.ViewModel
             nouPrestec.NomUsuari = usuariConsulta.Nom;
             nouPrestec.IdUsuari = int.Parse(UsuariID);
             nouPrestec.NomDispositiu = dispositiuConsulta.Nom;
-            nouPrestec.IdDispositiu = int.Parse(DispositiuID);
+            nouPrestec.IdDispositiu = DispositiuID;
             nouPrestec.DataEntrega = DataEntrega;
             nouPrestec.DataRetorn = DataRetorn;
 
@@ -293,7 +293,7 @@ namespace PIC.ViewModel
 
             // Nou dispositiu amb l'estat actualitzat
             Dispositiu nouDispositiuPrestat = new Dispositiu();
-            nouDispositiuPrestat.Id = int.Parse(DispositiuID);
+            nouDispositiuPrestat.Id = DispositiuID;
             nouDispositiuPrestat.Nom = dispositiuConsulta.Nom;
             nouDispositiuPrestat.IdCategoria = dispositiuConsulta.IdCategoria;
             nouDispositiuPrestat.Estat = "En prestec";
@@ -316,7 +316,7 @@ namespace PIC.ViewModel
             nouRegistre.Accio = "Modificat";
             nouRegistre.IdUsuari = (int)usuariPrestec.Id;
             nouRegistre.NomDispositiu = dispositiuConsulta.Nom;
-            nouRegistre.IdDispositiu = (int)dispositiuConsulta.Id;
+            nouRegistre.IdDispositiu = dispositiuConsulta.Id;
             nouRegistre.NomGrup = usuariPrestec.Grup;
             nouRegistre.IdGrup = (int)usuariPrestec.IdGrup;
             nouRegistre.DataAccio = DateTime.Now;

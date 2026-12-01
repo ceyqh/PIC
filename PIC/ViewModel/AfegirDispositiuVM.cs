@@ -35,6 +35,18 @@ namespace PIC.ViewModel
             CarregarCategories();
         }
 
+        // ID
+        private string _id;
+        public string Id
+        {
+            get => _id;
+            set
+            {
+                _id = value;
+                OnPropertyChanged();
+            }
+        }
+
         // NOM
         private string _nom;
         public string Nom
@@ -43,6 +55,78 @@ namespace PIC.ViewModel
             set
             {
                 _nom = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // UBICACIO
+        private string _ubicacio;
+        public string Ubicacio
+        {
+            get => _ubicacio;
+            set
+            {
+                _ubicacio = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // SISTEMA OPERATIU
+        private string _sistemaOperatiu;
+        public string SistemaOperatiu
+        {
+            get => _sistemaOperatiu;
+            set
+            {
+                _sistemaOperatiu = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // GPU
+        private string _gpu;
+        public string GPU
+        {
+            get => _gpu;
+            set
+            {
+                _gpu = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // CPU
+        private string _cpu;
+        public string CPU
+        {
+            get => _cpu;
+            set
+            {
+                _cpu = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // RAM
+        private string _ram;
+        public string RAM
+        {
+            get => _ram;
+            set
+            {
+                _ram = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // RAM
+        private string _detalls;
+        public string Detalls
+        {
+            get => _detalls;
+            set
+            {
+                _detalls = value;
                 OnPropertyChanged();
             }
         }
@@ -113,7 +197,14 @@ namespace PIC.ViewModel
         // OBRIR FINESTRA
         public void Mostrar()
         {
+            Id = "";
             Nom = "";
+            Ubicacio = "";
+            SistemaOperatiu = "";
+            RAM = "";
+            GPU = "";
+            CPU = "";
+            Detalls = "";
 
             esPotAfegir = true;
             EsVisible = Visibility.Visible;
@@ -144,12 +235,20 @@ namespace PIC.ViewModel
             }
 
             // Crear nou dispositiu
-            NouDispositiu dispositiuCurs = new NouDispositiu();
-            dispositiuCurs.IdCategoria = CategoriaId;
-            dispositiuCurs.Nom = Nom;
-            dispositiuCurs.Estat = "Disponible";
+            Dispositiu nouDispositiu = new Dispositiu();
+            nouDispositiu.IdCategoria = CategoriaId;
+            nouDispositiu.Id = Id;
+            nouDispositiu.Nom = Nom;
+            nouDispositiu.Ubicacio = Ubicacio;
+            nouDispositiu.Credencials = "prova";
+            nouDispositiu.SistemaOperatiu = SistemaOperatiu;
+            nouDispositiu.RAM = RAM;
+            nouDispositiu.GPU = GPU;
+            nouDispositiu.CPU = CPU;
+            nouDispositiu.Detalls= Detalls;
+            nouDispositiu.Estat = "Disponible";
 
-            NouDispositiu dispositiuCreat = await _dispositiusApiClient.PostDispositiuAsync(dispositiuCurs);
+            Dispositiu dispositiuCreat = await _dispositiusApiClient.PostDispositiuAsync(nouDispositiu);
 
             // Si crear el dispositiu falla
             if (dispositiuCreat == null)

@@ -64,195 +64,179 @@
                             <ComboBoxItem Content="EN PRÉSTEC"/>
                         </ComboBox>
 
-                        <StackPanel Orientation="Horizontal"
-                                    Width="200"
-                                    Margin="10, 0, 30, 0">
+                        <TextBox Style="{StaticResource Main_TextBox}"
+                                 Text="{Binding ParametreCercaDispositius, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding HabilitarCerca}"
+                                 Height="30"
+                                 Margin="10, 0, 0, 0"
+                                 Width="120"/>
 
-                            <TextBox Style="{StaticResource Main_TextBox}"
-                                     Text="{Binding ParametreCercaDispositius, UpdateSourceTrigger=PropertyChanged}"
-                                     IsEnabled="{Binding HabilitarCerca}"
-                                     Height="30"
-                                     Width="120"/>
+                        <Button Content="CERCAR"
+                                Command="{Binding BuscarCommand}"
+                                IsEnabled="{Binding HabilitarCerca}"
+                                Padding="10, 0, 10, 0"
+                                Margin="10, 0, 0, 0"
+                                Width="70"
+                                Height="30"
+                                Style="{StaticResource Accions_Button}"/>
+                        
+                        <TextBlock Text="Ordenar per:"
+                                   Grid.Row="0"
+                                   Margin="20, 0, 10, 0"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource Fraktion_Dark_Font}"/>
 
-                            <Button Content="CERCAR"
-                                    Command="{Binding BuscarCommand}"
-                                    IsEnabled="{Binding HabilitarCerca}"
-                                    Padding="10, 0, 10, 0"
-                                    Margin="10, 0, 0, 0"
-                                    Width="70"
-                                    Height="30"
-                                    Style="{StaticResource Accions_Button}"/>
-                        </StackPanel>
+                        <ComboBox SelectedValue="{Binding OrdenarDispositius, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValuePath="Content"
+                                  Grid.Row="14"
+                                  Style="{StaticResource Ordenar_ComboBox}"
+                                  Width="200"
+                                  Height="30">
+
+                            <ComboBoxItem Content="ID"/>
+                            <ComboBoxItem Content="CATEGORIA"/>
+                        </ComboBox>
+
+                        <Button Content="+"
+                                Width="30"
+                                Margin="20, 0, 0, 0"
+                                Style="{StaticResource Accions_Button}"
+                                Command="{Binding AfegirDispositiuMenu_Click}"/>
+
+                        <Button Content="E"
+                                Width="30"
+                                Margin="10, 0, 0, 0"
+                                Style="{StaticResource Accions_Button}"
+                                Command="{Binding EditarDispositiuMenu_Click}"/>
+
+                        <Button Content="-"
+                                Width="30"
+                                Margin="10, 0, 0, 0"
+                                Style="{StaticResource Accions_Button}"
+                                Command="{Binding EsborrarMenu_Click}"/>
+
                     </StackPanel>
                 </Grid>
 
                 <!-- APARTAT DEL RESULTATS -->
                 <Grid Grid.Row="1" 
                       Background="{StaticResource Clar}">
-
+                    <!-- DISPOSITIUS -->
                     <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="272.73"/>
-                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                        <!-- USUARIS -->
-                        <Grid Grid.Column="0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="40"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
+                        <!-- HEADER DISPOSITIUS -->
+                        <Grid Grid.Row="0"
+                                Background="{StaticResource MigClar}">
 
-                            <!-- HEADER USUARIS -->
-                            <Grid Grid.Row="0"
-                                  Background="{StaticResource MigClar}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
 
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="70"/>
-                                    <ColumnDefinition Width="1*"/>
-                                    <ColumnDefinition Width="1*"/>
-                                    <ColumnDefinition Width="1*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <Grid Grid.Column="0" Margin="10, 0, 0, 0" VerticalAlignment="Center">
-                                    <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">ID</TextBlock>
-                                </Grid>
-
-                                <Grid Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">NOM</TextBlock>
-                                </Grid>
-
-                                <Grid Grid.Column="2" VerticalAlignment="Center">
-                                    <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">CATEGORIA</TextBlock>
-                                </Grid>
-
-                                <Grid Grid.Column="3" VerticalAlignment="Center">
-                                    <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">ESTAT</TextBlock>
-                                </Grid>
+                            <Grid Grid.Column="0" Margin="10, 0, 0, 0" VerticalAlignment="Center">
+                                <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">ID</TextBlock>
                             </Grid>
 
-                            <!-- LLISTAT USUARIS -->
-                            <Grid Grid.Row="2">
-                                <ListView ScrollViewer.VerticalScrollBarVisibility="Hidden"
-                                          ItemsSource="{Binding Dispositius}"
-                                          SelectedItem="{Binding DispositiuSeleccionat, Mode=TwoWay}"
-                                          Style="{StaticResource ListViewStyle}"
-                                          ItemContainerStyle="{StaticResource ListViewStyleItem}">
+                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">DISPOSITIU</TextBlock>
+                            </Grid>
 
-                                    <ListView.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="70"/>
-                                                    <ColumnDefinition Width="1*"/>
-                                                    <ColumnDefinition Width="1*"/>
-                                                    <ColumnDefinition Width="1*"/>
-                                                </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="2" VerticalAlignment="Center">
+                                <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">INFO</TextBlock>
+                            </Grid>
 
-                                                <TextBlock FontSize="12"  
-                                                           Grid.Column="0" 
-                                                           Text="{Binding Id}" 
-                                                           Style="{StaticResource Fraktion_Dark_Font}"
-                                                           Margin="10,0,0,0"/>
+                            <Grid Grid.Column="3" VerticalAlignment="Center">
+                                <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">DETALLS</TextBlock>
+                            </Grid>
 
-                                                <TextBlock FontSize="12" 
-                                                           Grid.Column="1" 
-                                                           Text="{Binding Nom}"
-                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
-
-                                                <TextBlock FontSize="12" 
-                                                           Grid.Column="2" 
-                                                           Text="{Binding CategoriaFormatat}"
-                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
-
-                                                <TextBlock FontSize="12" 
-                                                           Grid.Column="3" 
-                                                           Text="{Binding Estat}"
-                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
+                            <Grid Grid.Column="4" VerticalAlignment="Center">
+                                <TextBlock FontSize="12" Style="{StaticResource Fraktion_Dark_Font}">ESTAT</TextBlock>
                             </Grid>
                         </Grid>
 
-                        <!-- BOTONS -->
-                        <StackPanel Grid.Column="2" 
-                                    Background="{StaticResource MigFosc}">
+                        <!-- LLISTAT DISPOSITIUS -->
+                        <Grid Grid.Row="2">
+                            <ListView ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                                        ItemsSource="{Binding Dispositius}"
+                                        SelectedItem="{Binding DispositiuSeleccionat, Mode=TwoWay}"
+                                        Style="{StaticResource ListViewStyle}"
+                                        ItemContainerStyle="{StaticResource ListViewStyleItemMultilevel}">
 
-                            <Grid Margin="0, 0, 0 , 0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                    <RowDefinition Height="10"/>
-                                    <RowDefinition Height="30"/>
-                                </Grid.RowDefinitions>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="1*"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <TextBlock FontSize="12"  
+                                                       Grid.Column="0" 
+                                                       Text="{Binding Id}" 
+                                                       Style="{StaticResource Fraktion_Dark_Font}"
+                                                       Margin="10,0,0,0"/>
 
-                                <TextBlock Text="Accions:"
-                                           Grid.Row="0"
-                                           Width="200"
-                                           VerticalAlignment="Bottom"
-                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+                                            <StackPanel Grid.Column="1" >
+                                                <TextBlock FontSize="12"  
+                                                           Text="{Binding Nom}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
 
-                                <Button Content="AFEGIR DISPOSITIU"
-                                        Grid.Row="2"
-                                        Width="200"
-                                        Style="{StaticResource Accions_Button}"
-                                        Command="{Binding AfegirDispositiuMenu_Click}"/>
+                                                <TextBlock FontSize="12"                                                                
+                                                           Text="{Binding CategoriaFormatat}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
 
-                                <Button Content="HABILITAR DISPOSITIU"
-                                        Grid.Row="4"
-                                        Width="200"
-                                        Style="{StaticResource Accions_Button}"
-                                        Command="{Binding HabilitarDispositiuMenu_Click}"/>
-                                
-                                <Button Content="DESHABILITAR DISPOSITIU"
-                                        Grid.Row="6"
-                                        Width="200"
-                                        Style="{StaticResource Accions_Button}"
-                                        Command="{Binding DeshabilitarDispositiuMenu_Click}"/>
-                                
-                                <Button Content="EDITAR DISPOSITIU"
-                                        Grid.Row="8"
-                                        Width="200"
-                                        Style="{StaticResource Accions_Button}"
-                                        Command="{Binding EditarDispositiuMenu_Click}"/>
+                                                <TextBlock FontSize="12"
+                                                           Text="{Binding Ubicacio}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
 
-                                <Button Content="ESBORRAR DISPOSITIU"
-                                        Grid.Row="10"
-                                        Width="200"
-                                        Style="{StaticResource Accions_Button}"
-                                        Command="{Binding EsborrarMenu_Click}"/>                                
-                                
-                                <TextBlock Text="Ordenar per:"
-                                           Grid.Row="12"
-                                           Width="200"
-                                           VerticalAlignment="Bottom"
-                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+                                                <TextBlock FontSize="12"                                                                
+                                                           Text="{Binding Credencials}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+                                            </StackPanel>
 
-                                <ComboBox SelectedValue="{Binding OrdenarDispositius, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                          SelectedValuePath="Content"
-                                          Grid.Row="14"
-                                          Style="{StaticResource Ordenar_ComboBox}"
-                                          Width="200"
-                                          Height="30">
+                                            <StackPanel Grid.Column="2" >
+                                                <TextBlock FontSize="12"  
+                                                           Text="{Binding SistemaOperatiu}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
 
-                                    <ComboBoxItem Content="ID"/>
-                                    <ComboBoxItem Content="CATEGORIA"/>
-                                </ComboBox>
-                            </Grid>
-                        </StackPanel>
+                                                <TextBlock FontSize="12"                                                                
+                                                           Text="{Binding RAM}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+
+                                                <TextBlock FontSize="12"
+                                                           Text="{Binding CPU}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+
+                                                <TextBlock FontSize="12"                                                                
+                                                           Text="{Binding GPU}"
+                                                           Style="{StaticResource Fraktion_Dark_Font}"/>
+                                            </StackPanel>
+
+                                            <TextBlock FontSize="12"  
+                                                       Grid.Column="3" 
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding Detalls}" 
+                                                       Style="{StaticResource Fraktion_Dark_Font}"/>
+                                            
+                                            <TextBlock FontSize="12"  
+                                                       Grid.Column="4" 
+                                                       Text="{Binding Estat}" 
+                                                       Style="{StaticResource Fraktion_Dark_Font}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Grid>
                     </Grid>
                 </Grid>
             </Grid>

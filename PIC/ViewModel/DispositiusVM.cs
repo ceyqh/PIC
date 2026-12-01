@@ -497,7 +497,7 @@ namespace PIC.ViewModel
             switch (TipusCercaActualDispositius)
             {
                 case DispositiusTipusCerca.PerId:
-                    var dispositiuId = await _dispositiusApiClient.GetDispositiuPerIdAsync(int.Parse(ParametreCercaDispositius));
+                    var dispositiuId = await _dispositiusApiClient.GetDispositiuPerIdAsync(ParametreCercaDispositius);
 
                     // Si la consulta falla o és buida
                     if (dispositiuId == null)
